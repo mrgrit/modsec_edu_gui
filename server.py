@@ -466,7 +466,8 @@ class Handler(BaseHTTPRequestHandler):
     def _static(self, path):
         if path in ("/", ""):
             path = "/index.html"
-        full = os.path.join(STATIC, os.path.normpath(path).lstrip("/"))
+        rel = path[len("/static/"):] if path.startswith("/static/") else path.lstrip("/")
+        full = os.path.join(STATIC, os.path.normpath(rel))
         if not full.startswith(STATIC) or not os.path.isfile(full):
             return self._send(404, {"error": "not found"})
         ct = {"html": "text/html; charset=utf-8", "js": "application/javascript; charset=utf-8",
