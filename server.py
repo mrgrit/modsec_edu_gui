@@ -277,7 +277,8 @@ def parse_audit(j):
     blocked = str(status) in ("403", "406")
     tx = j.get("transaction", {})
     ts = tx.get("time") or tx.get("time_stamp") or ""
-    return {"ts": str(ts)[:25],
+    client_ip = tx.get("remote_address") or tx.get("client_ip") or ""
+    return {"ts": str(ts)[:25], "client_ip": client_ip,
             "method": method, "uri": uri[:120], "status": status,
             "blocked": blocked, "anomaly_score": score,
             "rules": [f for f in fired if f["id"]][:8], "nmsgs": len(msgs)}
