@@ -1,4 +1,7 @@
 # modsec_edu_gui — WAF(ModSecurity) 교육용 GUI
+<img width="1677" height="902" alt="image" src="https://github.com/user-attachments/assets/f442d1e3-e1d8-4032-9d6d-c98ba6d5f905" />
+
+<img width="1656" height="1205" alt="image" src="https://github.com/user-attachments/assets/14d84f8a-e24c-4b80-ba4c-8f0505439e90" />
 
 보안시스템을 처음 다루는 학생이 **WAF(ModSecurity)** 의 SecRule 작성을 장비형 웹 콘솔로 배우는
 교육용 도구다. 6v6 secuops-easy 특강(W5 WAF 기초, W6 WAF 시나리오)에서 사용한다.
